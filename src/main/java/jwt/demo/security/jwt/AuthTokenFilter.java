@@ -34,7 +34,7 @@ public class AuthTokenFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
 
         String path = request.getRequestURI(); // 🔥 IMPORTANT
-
+        System.out.println("PATH: " + path);
         // ✅ Skip authentication endpoints
         if (path.startsWith("/api/auth")) {
             filterChain.doFilter(request, response);
